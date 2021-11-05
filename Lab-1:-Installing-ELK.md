@@ -66,6 +66,73 @@ sudo service kibana start
 ```
 ### Open Kibana in your browser by going to _http://<YourPrivateIP>:5601_
 ---
+## Installing Beats
+* install metricbeat
+```
+sudo apt-get install metricbeat
+```
+* start metricbeat
+```
+sudo service metricbeat start
+```
+* make a new logstash config fiele at ``` sudo vim /etc/logstash/conf.d/apache-01.conf ```
+* enter the following: _change the file path to the file you downloaded_
+```
+input {
+
+file {
+
+path => "/home/ubuntu/apache-daily-access.log"
+
+start_position => "beginning"
+
+sincedb_path => "/dev/null"
+
+}
+
+}
+
+filter {
+
+grok {
+
+match => { "message" => "%{COMBINEDAPACHELOG}" }
+
+}
+
+date {
+
+match => [ "timestamp" , "dd/MMM/yyyy:HH:mm:ss Z" ]
+
+}
+
+geoip {
+
+source => "clientip"
+
+}
+
+}
+
+output {
+
+elasticsearch {
+
+hosts => ["localhost:9200"]
+
+}
+
+}
+```
+* Start logstash
+```
+sudo service logstash start
+```
+* in kibana go to Stack Managment -> kibana -> index patterns - and make sure "logstash-*" and select @timestamp in the time filter field. Then hit "create index pattern" and go to the discover page and review the data that displays 
+
+
+
+
 
 
 
