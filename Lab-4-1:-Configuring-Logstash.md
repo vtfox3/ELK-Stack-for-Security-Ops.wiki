@@ -1,5 +1,3 @@
-**Reference**
----
 ## Lab Prep
 * stop filebeat, metricbeat, and logstash ``` sudo systemctl stop [service] ```
 
@@ -35,3 +33,31 @@ output {
     stdout { codec => rubydebug }
 }
 ```
+* verify the config by running: ``` bin/logstash -f first-pipeline.conf --config.test_and_exit ```
+
+---
+
+## Configure filebeat to send test log to logstash:
+in a new terminal make a new file in /etc/filebeat called ``` test-filebeat.yml ```
+* inside this file
+```
+filebeat.inputs:
+- type: log
+  paths:
+    - /path/to/file/logstash-tutorial.log  (Links to an external site.)
+output.logstash:
+  hosts: ["your_server_IP:5044"]
+```
+
+---
+
+## Start logstash and filebeat and parse the test log
+* from logstash terminal:
+```
+bin/logstash -f first-pipeline.conf --config.reload.automatic
+```
+* from filebeat terminal enter:
+```
+
+```
+[Reference](https://www.elastic.co/guide/en/beats/filebeat/current/filebeat-installation-configuration.html) I ran into an issue where ``` ./filebeat ``` wasn't working, as the command could not be found. Something had gone wrong with my filebeat installation so I copied my filebeat.yml file into the new filebeat folder
