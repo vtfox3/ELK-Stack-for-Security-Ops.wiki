@@ -14,4 +14,4 @@ after logstash starts enter "hello world"
 
 ## Basic file parsing with logstash
 * download sample data for testing: 
-  * ``` cd /home/_user_
+  * ``` cd /home/_user_ ```
