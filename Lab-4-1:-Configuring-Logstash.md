@@ -58,6 +58,6 @@ bin/logstash -f first-pipeline.conf --config.reload.automatic
 ```
 * from filebeat terminal enter:
 ```
-
+sudo ./filebeat -e -c test-filebeat.yml -d "publish"
 ```
 [Reference](https://www.elastic.co/guide/en/beats/filebeat/current/filebeat-installation-configuration.html) I ran into an issue where ``` ./filebeat ``` wasn't working, as the command could not be found. Something had gone wrong with my filebeat installation so I copied my filebeat.yml file into the new filebeat folder
